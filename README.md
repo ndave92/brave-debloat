@@ -8,22 +8,32 @@ These files apply enforced browser policies to disable unwanted Brave features a
 
 ## Quick start
 
-- **Windows**: Import `windows/brave-debloat.reg` as an administrator.
+### Install
+
+- **Linux**: Run `sudo ./linux/brave-debloat.sh install` from the repository root. Brave Origin is free on Linux; if you don't miss the features removed from the standalone Origin app, use Brave Origin instead of this method.
 - **macOS**: Open `macos/brave-debloat.mobileconfig` and install it in **System Settings > General > Device Management**.
-- **Linux**: Run `sudo ./linux/brave-debloat.sh install` from the repository root.
-- **Verify**: Open `brave://policy` in Brave, click **Reload policies** (or restart Brave), and confirm all entries show **OK**.
-- **Uninstall**: Import `windows/brave-debloat-remove.reg` on Windows, remove the **Brave Debloat** profile in Device Management on macOS, or run `sudo ./linux/brave-debloat.sh uninstall` on Linux.
+- **Windows**: Double-click `windows/brave-debloat.reg` and approve the prompts, or import it through **Registry Editor > File > Import**.
+
+### Verify
+
+Open `brave://policy` in Brave, click **Reload policies** (or restart Brave), and confirm all entries show **OK**.
+
+### Uninstall
+
+- **Linux**: Run `sudo ./linux/brave-debloat.sh uninstall` from the repository root.
+- **macOS**: Remove the **Brave Debloat** profile in **System Settings > General > Device Management**.
+- **Windows**: Double-click `windows/brave-debloat-remove.reg` and approve the prompts, or import it through **Registry Editor > File > Import**.
 
 ## Repository files
 
 | File | Platform | Purpose |
 | --- | --- | --- |
-| `windows/brave-debloat.reg` | Windows | Applies the debloat policies machine-wide (`HKLM`). |
-| `windows/brave-debloat-remove.reg` | Windows | Removes only the registry values set by `windows/brave-debloat.reg`. |
-| `policy_templates/` | Windows | Brave's official ADMX/ADML and legacy ADM Group Policy templates (`en-US` locale only), for managing policies via `gpedit.msc` instead of `.reg` files. |
-| `macos/brave-debloat.mobileconfig` | macOS | Configuration profile applying the debloat policies to `com.brave.Browser`. |
 | `linux/brave-debloat.json` | Linux | Managed policy JSON file for `/etc/brave/policies/managed/`. |
 | `linux/brave-debloat.sh` | Linux | Helper script to install, uninstall, or check the status of the Linux policy file. |
+| `macos/brave-debloat.mobileconfig` | macOS | Configuration profile applying the debloat policies to `com.brave.Browser`. |
+| `policy_templates/` | Windows | Brave's official ADMX/ADML and legacy ADM Group Policy templates (`en-US` locale only), for managing policies via `gpedit.msc` instead of `.reg` files. |
+| `windows/brave-debloat.reg` | Windows | Applies the debloat policies machine-wide (`HKLM`). |
+| `windows/brave-debloat-remove.reg` | Windows | Removes only the registry values set by `windows/brave-debloat.reg`. |
 
 ## Included policies
 
@@ -70,10 +80,10 @@ Policies are written to `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brav
    reg export "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" "%USERPROFILE%\Desktop\Brave-Policies-backup.reg" /y
    ```
 
-3. Right-click `windows/brave-debloat.reg` and select **Merge** (or open Registry Editor and use **File > Import**), then approve the administrator prompt.
+3. Double-click `windows/brave-debloat.reg` and approve the Registry Editor and administrator prompts. Alternatively, open Registry Editor, choose **File > Import**, and select the file.
 4. Reopen Brave, go to `brave://policy`, and confirm the policies are applied.
 
-**Uninstall:** Merge `windows/brave-debloat-remove.reg` as an administrator, then restart Brave. It deletes only the values added by `windows/brave-debloat.reg` and preserves any other Brave policies in the same key.
+**Uninstall:** Double-click `windows/brave-debloat-remove.reg` and approve the prompts, or import it through **Registry Editor > File > Import**. Then restart Brave. It deletes only the values added by `windows/brave-debloat.reg` and preserves any other Brave policies in the same key.
 
 #### Option 2: Group Policy templates (`ADMX` / `ADM`)
 
