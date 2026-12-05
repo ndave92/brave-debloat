@@ -1,0 +1,19 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\Software\Policies\BraveSoftware\Brave]
+"BraveAIChatEnabled"=-
+"BraveLocalAIEnabled"=-
+"BraveNewsDisabled"=-
+"BraveP3AEnabled"=-
+"BravePlaylistEnabled"=-
+"BraveRewardsDisabled"=-
+"BraveSpeedreaderEnabled"=-
+"BraveStatsPingEnabled"=-
+"BraveTalkDisabled"=-
+"BraveVPNDisabled"=-
+"BraveWalletDisabled"=-
+"BraveWaybackMachineEnabled"=-
+"BraveWebDiscoveryEnabled"=-
+"MetricsReportingEnabled"=-
+"TorDisabled"=-
+"UrlKeyedAnonymizedDataCollectionEnabled"=-

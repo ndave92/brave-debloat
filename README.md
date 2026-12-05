@@ -1,0 +1,142 @@
+# Brave Debloat
+
+Policy files and installation helpers for debloating Brave Browser on **Windows**, **macOS**, and **Linux**. This project is independent and is not affiliated with or endorsed by Brave Software.
+
+Last checked against upstream policy definitions: 2026-12-05.
+
+These files apply enforced browser policies to disable unwanted Brave features and optional telemetry. They do not uninstall Brave or change operating-system-wide settings. Review each file before applying it—enforced policies lock the affected settings in Brave until the policy is removed.
+
+## Quick start
+
+- **Windows**: Import `windows/brave-debloat.reg` as an administrator.
+- **macOS**: Open `macos/brave-debloat.mobileconfig` and install it in **System Settings > General > Device Management**.
+- **Linux**: Run `sudo ./linux/brave-debloat.sh install` from the repository root.
+- **Verify**: Open `brave://policy` in Brave, click **Reload policies** (or restart Brave), and confirm all entries show **OK**.
+- **Uninstall**: Import `windows/brave-debloat-remove.reg` on Windows, remove the **Brave Debloat** profile in Device Management on macOS, or run `sudo ./linux/brave-debloat.sh uninstall` on Linux.
+
+## Repository files
+
+| File | Platform | Purpose |
+| --- | --- | --- |
+| `windows/brave-debloat.reg` | Windows | Applies the debloat policies machine-wide (`HKLM`). |
+| `windows/brave-debloat-remove.reg` | Windows | Removes only the registry values set by `windows/brave-debloat.reg`. |
+| `macos/brave-debloat.mobileconfig` | macOS | Configuration profile applying the debloat policies to `com.brave.Browser`. |
+| `linux/brave-debloat.json` | Linux | Managed policy JSON file for `/etc/brave/policies/managed/`. |
+| `linux/brave-debloat.sh` | Linux | Helper script to install, uninstall, or check the status of the Linux policy file. |
+
+## Included policies
+
+All three platform configurations enforce the same 16 boolean policies:
+
+| Policy | Value | Effect |
+| --- | --- | --- |
+| [`BraveAIChatEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveAIChatEnabled.yaml) | `false` | Disables Brave AI Chat (Leo) and its controls. |
+| [`BraveLocalAIEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveLocalAIEnabled.yaml) | `false` | Disables Brave's Local AI surfaces and on-device AI components. |
+| [`BraveNewsDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveNewsDisabled.yaml) | `true` | Disables Brave News and hides the New Tab news feed. |
+| [`BraveP3AEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveP3AEnabled.yaml) | `false` | Disables Brave's Privacy-Preserving Product Analytics (P3A). Separate from Chromium's metrics policy and Brave's usage ping. |
+| [`BravePlaylistEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BravePlaylistEnabled.yaml) | `false` | Disables Brave Playlist and its controls for saving media for offline/background playback. |
+| [`BraveRewardsDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveRewardsDisabled.yaml) | `true` | Disables Brave Rewards and its contribution controls. |
+| [`BraveSpeedreaderEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveSpeedreaderEnabled.yaml) | `true` | Keeps Speedreader (reader view) enabled. Change to `false` (or `0` on Windows) if you want to disable it. |
+| [`BraveStatsPingEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveStatsPingEnabled.yaml) | `false` | Disables Brave's anonymous usage ping used to estimate active users. |
+| [`BraveTalkDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveTalkDisabled.yaml) | `true` | Disables Brave Talk and hides its built-in calling interface. |
+| [`BraveVPNDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveVPNDisabled.yaml) | `true` | Disables the built-in Brave VPN feature. Does not affect third-party VPN apps or system VPN connections. |
+| [`BraveWalletDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWalletDisabled.yaml) | `true` | Disables Brave Wallet and its interface. Remove or set to `false` if you use the built-in wallet. |
+| [`BraveWaybackMachineEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWaybackMachineEnabled.yaml) | `true` | Keeps Brave's Wayback Machine (Internet Archive) integration enabled. Change to `false` (or `0` on Windows) if you want to disable it. |
+| [`BraveWebDiscoveryEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWebDiscoveryEnabled.yaml) | `false` | Keeps the Web Discovery Project disabled. |
+| [`MetricsReportingEnabled`](https://chromeenterprise.google/policies/#MetricsReportingEnabled) | `false` | Disables Chromium's usage and crash-related metrics reporting. Distinct from Brave P3A and Stats Ping. |
+| [`TorDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/TorDisabled.yaml) | `true` | Disables Private Windows with Tor. Remove or set to `false` if you use Tor windows. |
+| [`UrlKeyedAnonymizedDataCollectionEnabled`](https://chromeenterprise.google/policies/#UrlKeyedAnonymizedDataCollectionEnabled) | `false` | Disables Chromium's URL-keyed anonymized data collection. Distinct from Brave P3A, Stats Ping, and Web Discovery. |
+
+### Notes on omitted policies
+
+- `SafeBrowsingExtendedReportingEnabled` is intentionally omitted because [Chromium's policy definition](https://github.com/chromium/chromium/blob/main/components/policy/resources/templates/policy_definitions/SafeBrowsing/SafeBrowsingExtendedReportingEnabled.yaml) marks it deprecated and ineffective starting with M145. Safe Browsing itself remains enabled.
+- Do not import Brave's official `windows/examples/brave.reg` template as a privacy preset—it is auto-generated to demonstrate syntax and explicitly enables reporting and features such as `MetricsReportingEnabled`, `UrlKeyedAnonymizedDataCollectionEnabled`, `BraveP3AEnabled`, and `BraveStatsPingEnabled`.
+
+## Installation
+
+### Windows
+
+Policies are written to `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave` and apply to all Windows accounts on the machine.
+
+1. Update and close Brave.
+2. *(Optional)* Back up any existing Brave policies from an elevated Command Prompt (skip if the key does not exist yet):
+
+   ```cmd
+   reg export "HKLM\SOFTWARE\Policies\BraveSoftware\Brave" "%USERPROFILE%\Desktop\Brave-Policies-backup.reg" /y
+   ```
+
+3. Right-click `windows/brave-debloat.reg` and select **Merge** (or open Registry Editor and use **File > Import**), then approve the administrator prompt.
+4. Reopen Brave, go to `brave://policy`, and confirm the policies are applied.
+
+**Uninstall:** Merge `windows/brave-debloat-remove.reg` as an administrator, then restart Brave. It deletes only the values added by `windows/brave-debloat.reg` and preserves any other Brave policies in the same key.
+
+### macOS
+
+The profile uses Apple's `com.apple.ManagedClient.preferences` payload with forced settings targeting the Brave Stable bundle ID (`com.brave.Browser`).
+
+1. Update and close Brave.
+2. Double-click `macos/brave-debloat.mobileconfig` to load the profile.
+3. Open **Apple menu > System Settings > General > Device Management**, select **Brave Debloat**, review its contents, and click **Install** (administrator password required).
+4. Reopen Brave, go to `brave://policy`, and confirm the policies are applied.
+
+**Uninstall:** Open **System Settings > General > Device Management**, select **Brave Debloat**, and remove it. Restart Brave if UI elements do not immediately return.
+
+> **Release channels:** The profile targets Brave Stable (`com.brave.Browser`, matching [Brave's branding source](https://github.com/brave/brave-core/blob/master/app/theme/brave/BRANDING)). For Beta, Nightly, or Brave Origin (`com.brave.Browser.origin`), edit the app domain key in `macos/brave-debloat.mobileconfig` before installing.
+
+### Linux
+
+Brave on Linux reads managed JSON policy files from `/etc/brave/policies/managed/`.
+
+1. Clone this repository (or download `linux/brave-debloat.json` and `linux/brave-debloat.sh`):
+
+   ```sh
+   git clone https://github.com/ndave92/brave-debloat.git
+   cd brave-debloat
+   ```
+
+2. Run the install script with `sudo`:
+
+   ```sh
+   chmod +x linux/brave-debloat.sh
+   sudo ./linux/brave-debloat.sh install
+   ```
+
+   *(Manual alternative without the script:)*
+
+   ```sh
+   sudo install -d -m 755 /etc/brave/policies/managed
+   sudo install -m 644 linux/brave-debloat.json /etc/brave/policies/managed/brave-debloat.json
+   ```
+
+3. Open Brave, go to `brave://policy`, and click **Reload policies** (or restart Brave) to confirm the policies are applied.
+
+**Check status / Uninstall:**
+
+```sh
+./linux/brave-debloat.sh status
+sudo ./linux/brave-debloat.sh uninstall
+```
+
+Uninstalling removes only `/etc/brave/policies/managed/brave-debloat.json` and leaves any other policy files in that directory untouched.
+
+> **Flatpak & Snap notes:** Native packages (`.deb` / `.rpm`) read `/etc/brave/policies/managed/` automatically. If you use the Flatpak version (`com.brave.Browser`), grant read-only access to the policy directory:
+>
+> ```sh
+> sudo flatpak override com.brave.Browser --filesystem=/etc/brave/policies/managed:ro
+> ```
+>
+> Snap packages are strictly sandboxed and may not be able to read host policies from `/etc/brave/policies/managed/`.
+
+## Verifying policies
+
+- Open `brave://policy` and confirm each key shows the expected value and a status of **OK**.
+- An unknown policy or warning usually means your Brave version is older than the policy's `supported_on` version floor (check your version at `brave://version` and consult the linked policy YAML).
+- Because these are mandatory policies, Brave will display a **"Managed by your organization"** notice in settings even on a personal computer.
+
+## Official references
+
+- [Brave Group Policy guide](https://support.brave.app/hc/en-us/articles/360039248271-Group-Policy) — Brave-specific and Chromium-inherited policies, platform notes, and policy templates.
+- [Brave policy definitions](https://github.com/brave/brave-core/tree/master/components/policy/resources/templates/policy_definitions/BraveSoftware) — upstream YAML definitions for Brave-specific policies and version support.
+- [Latest Brave Windows policy templates](https://brave-browser-downloads.s3.brave.com/latest/policy_templates.zip) — official ADMX/ADM templates and the generated `windows/examples/brave.reg` example.
+- [Chrome Enterprise policy list](https://chromeenterprise.google/policies/) — upstream Chromium policy reference.
+- [Apple ManagedPreferences reference](https://developer.apple.com/documentation/devicemanagement/managedpreferences) and [Install or remove configuration profiles on Mac](https://support.apple.com/en-us/guide/mac-help/mh35561/mac).
