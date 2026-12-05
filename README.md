@@ -20,6 +20,7 @@ These files apply enforced browser policies to disable unwanted Brave features a
 | --- | --- | --- |
 | `windows/brave-debloat.reg` | Windows | Applies the debloat policies machine-wide (`HKLM`). |
 | `windows/brave-debloat-remove.reg` | Windows | Removes only the registry values set by `windows/brave-debloat.reg`. |
+| `policy_templates/` | Windows | Brave's official ADMX/ADML and legacy ADM Group Policy templates (`en-US` locale only), for managing policies via `gpedit.msc` instead of `.reg` files. |
 | `macos/brave-debloat.mobileconfig` | macOS | Configuration profile applying the debloat policies to `com.brave.Browser`. |
 | `linux/brave-debloat.json` | Linux | Managed policy JSON file for `/etc/brave/policies/managed/`. |
 | `linux/brave-debloat.sh` | Linux | Helper script to install, uninstall, or check the status of the Linux policy file. |
@@ -56,6 +57,10 @@ All three platform configurations enforce the same 16 boolean policies:
 
 ### Windows
 
+You can apply policies on Windows either by importing the `.reg` file directly or by using Brave's official Group Policy templates (`policy_templates/`) in Local Group Policy Editor (`gpedit.msc`).
+
+#### Option 1: Registry (`.reg`)
+
 Policies are written to `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave` and apply to all Windows accounts on the machine.
 
 1. Update and close Brave.
@@ -69,6 +74,41 @@ Policies are written to `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brav
 4. Reopen Brave, go to `brave://policy`, and confirm the policies are applied.
 
 **Uninstall:** Merge `windows/brave-debloat-remove.reg` as an administrator, then restart Brave. It deletes only the values added by `windows/brave-debloat.reg` and preserves any other Brave policies in the same key.
+
+#### Option 2: Group Policy templates (`ADMX` / `ADM`)
+
+`policy_templates/` contains Brave's official Windows policy templates from [policy_templates.zip](https://brave-browser-downloads.s3.brave.com/latest/policy_templates.zip) (as documented in the [Brave Group Policy guide](https://support.brave.app/hc/en-us/articles/360039248271-Group-Policy)) for users who prefer configuring policies through Local Group Policy Editor (`gpedit.msc`) instead of editing the registry directly.
+
+> **Locale note:** Only the **`en-US`** locale is included in `policy_templates/`—all other language folders from the upstream `policy_templates.zip` were removed to keep the repository minimal. If you need another language or a newer template version, download the full [policy_templates.zip](https://brave-browser-downloads.s3.brave.com/latest/policy_templates.zip) directly from Brave.
+
+##### ADMX (recommended)
+
+Requires Windows Pro, Enterprise, or Education (with `gpedit.msc`).
+
+1. Copy `policy_templates/windows/admx/brave.admx` to `C:\Windows\PolicyDefinitions\` (administrator privileges required).
+2. Copy `policy_templates/windows/admx/en-US/brave.adml` to `C:\Windows\PolicyDefinitions\en-US\`.
+3. Open `gpedit.msc`, navigate to **Computer Configuration > Administrative Templates > Brave** (or **User Configuration > Administrative Templates > Brave**), and enable/disable the policies listed in [Included policies](#included-policies).
+4. Reopen Brave, go to `brave://policy`, and click **Reload policies** to verify.
+
+**Uninstall (ADMX):**
+
+1. In `gpedit.msc`, set each configured Brave policy back to **Not Configured** so Group Policy clears the applied settings.
+2. Delete `C:\Windows\PolicyDefinitions\brave.admx` and `C:\Windows\PolicyDefinitions\en-US\brave.adml` (administrator privileges required).
+3. Restart Brave or click **Reload policies** at `brave://policy`.
+
+##### ADM (legacy)
+
+1. Open `gpedit.msc`.
+2. Right-click **Computer Configuration > Administrative Templates** (or **User Configuration > Administrative Templates**) and choose **Add/Remove Templates...**.
+3. Click **Add...**, select `policy_templates/windows/adm/en-US/brave.adm`, then close the dialog.
+4. Navigate to **Administrative Templates > Classic Administrative Templates (ADM) > Brave** and configure the policies listed in [Included policies](#included-policies).
+5. Reopen Brave, go to `brave://policy`, and click **Reload policies** to verify.
+
+**Uninstall (ADM):**
+
+1. In `gpedit.msc`, set each configured Brave policy back to **Not Configured**.
+2. Right-click **Administrative Templates**, choose **Add/Remove Templates...**, select `brave.adm`, and click **Remove**.
+3. Restart Brave or click **Reload policies** at `brave://policy`.
 
 ### macOS
 
