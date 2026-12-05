@@ -16,7 +16,7 @@ These files apply enforced browser policies to disable unwanted Brave features a
 
 ### Verify
 
-Open `brave://policy` in Brave, click **Reload policies** (or restart Brave), and confirm all entries show **OK**.
+Open `brave://policy` in Brave and click **Reload policies** (or restart Brave). In the policy table, find each policy from [Included policies](#included-policies) by its **Policy name**. Check that its **Policy value** matches the **Value** listed there (unless you intentionally changed it) and its **Status** is **OK**. A missing policy, unexpected value, or other status means it has not applied as expected.
 
 ### Uninstall
 
@@ -31,7 +31,11 @@ Open `brave://policy` in Brave, click **Reload policies** (or restart Brave), an
 | `linux/brave-debloat.json` | Linux | Managed policy JSON file for `/etc/brave/policies/managed/`. |
 | `linux/brave-debloat.sh` | Linux | Helper script to install, uninstall, or check the status of the Linux policy file. |
 | `macos/brave-debloat.mobileconfig` | macOS | Configuration profile applying the debloat policies to `com.brave.Browser`. |
-| `policy_templates/` | Windows | Brave's official ADMX/ADML and legacy ADM Group Policy templates (`en-US` locale only), for managing policies via `gpedit.msc` instead of `.reg` files. |
+| `policy_templates/VERSION` | Windows | Version metadata for the included policy templates. |
+| `policy_templates/windows/adm/en-US/brave.adm` | Windows | Legacy ADM Group Policy template (`en-US`). |
+| `policy_templates/windows/admx/brave.admx` | Windows | ADMX Group Policy template. |
+| `policy_templates/windows/admx/en-US/brave.adml` | Windows | ADML language resources (`en-US`) for the ADMX template. |
+| `policy_templates/windows/examples/brave.reg` | Windows | Upstream-generated example registry policy file. |
 | `windows/brave-debloat.reg` | Windows | Applies the debloat policies machine-wide (`HKLM`). |
 | `windows/brave-debloat-remove.reg` | Windows | Removes only the registry values set by `windows/brave-debloat.reg`. |
 
@@ -179,7 +183,7 @@ Uninstalling removes only `/etc/brave/policies/managed/brave-debloat.json` and l
 
 ## Verifying policies
 
-- Open `brave://policy` and confirm each key shows the expected value and a status of **OK**.
+- At `brave://policy`, find each policy from [Included policies](#included-policies) by its **Policy name**, compare **Policy value** with the listed **Value** (or your intentional custom value), and confirm **Status** is **OK**.
 - An unknown policy or warning usually means your Brave version is older than the policy's `supported_on` version floor (check your version at `brave://version` and consult the linked policy YAML).
 - Because these are mandatory policies, Brave will display a **"Managed by your organization"** notice in settings even on a personal computer.
 
