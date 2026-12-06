@@ -14,6 +14,7 @@ Windows Registry Editor Version 5.00
 "BraveWalletDisabled"=dword:00000001
 "BraveWaybackMachineEnabled"=dword:00000001
 "BraveWebDiscoveryEnabled"=dword:00000000
+"EmailAliasesEnabled"=dword:00000001
 "MetricsReportingEnabled"=dword:00000000
 "TorDisabled"=dword:00000001
 "UrlKeyedAnonymizedDataCollectionEnabled"=dword:00000000
