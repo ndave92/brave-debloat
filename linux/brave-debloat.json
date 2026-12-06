@@ -12,6 +12,7 @@
   "BraveWalletDisabled": true,
   "BraveWaybackMachineEnabled": true,
   "BraveWebDiscoveryEnabled": false,
+  "EmailAliasesEnabled": true,
   "MetricsReportingEnabled": false,
   "TorDisabled": true,
   "UrlKeyedAnonymizedDataCollectionEnabled": false

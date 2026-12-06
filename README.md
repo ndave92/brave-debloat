@@ -41,7 +41,7 @@ Open `brave://policy` in Brave and click **Reload policies** (or restart Brave).
 
 ## Included policies
 
-All three platform configurations enforce the same 16 boolean policies:
+All three platform configurations enforce the same 17 boolean policies:
 
 | Policy | Value | Effect |
 | --- | --- | --- |
@@ -58,6 +58,7 @@ All three platform configurations enforce the same 16 boolean policies:
 | [`BraveWalletDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWalletDisabled.yaml) | `true` | Disables Brave Wallet and its interface. Remove or set to `false` if you use the built-in wallet. |
 | [`BraveWaybackMachineEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWaybackMachineEnabled.yaml) | `true` | Keeps Brave's Wayback Machine (Internet Archive) integration enabled. Change to `false` (or `0` on Windows) if you want to disable it. |
 | [`BraveWebDiscoveryEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWebDiscoveryEnabled.yaml) | `false` | Keeps the Web Discovery Project disabled. |
+| [`EmailAliasesEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/EmailAliasesEnabled.yaml) | `true` | Keeps Brave Email Alias enabled. Change to `false` (or `0` on Windows) if you want to disable it. |
 | [`MetricsReportingEnabled`](https://chromeenterprise.google/policies/#MetricsReportingEnabled) | `false` | Disables Chromium's usage and crash-related metrics reporting. Distinct from Brave P3A and Stats Ping. |
 | [`TorDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/TorDisabled.yaml) | `true` | Disables Private Windows with Tor. Remove or set to `false` if you use Tor windows. |
 | [`UrlKeyedAnonymizedDataCollectionEnabled`](https://chromeenterprise.google/policies/#UrlKeyedAnonymizedDataCollectionEnabled) | `false` | Disables Chromium's URL-keyed anonymized data collection. Distinct from Brave P3A, Stats Ping, and Web Discovery. |
