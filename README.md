@@ -31,11 +31,11 @@ Open `brave://policy` in Brave and click **Reload policies** (or restart Brave).
 | `linux/brave-debloat.json` | Linux | Managed policy JSON file for `/etc/brave/policies/managed/`. |
 | `linux/brave-debloat.sh` | Linux | Helper script to install, uninstall, or check the status of the Linux policy file. |
 | `macos/brave-debloat.mobileconfig` | macOS | Configuration profile applying the debloat policies to `com.brave.Browser`. |
-| `policy_templates/VERSION` | Windows | Version metadata for the included policy templates. |
-| `policy_templates/windows/adm/en-US/brave.adm` | Windows | Legacy ADM Group Policy template (`en-US`). |
-| `policy_templates/windows/admx/brave.admx` | Windows | ADMX Group Policy template. |
-| `policy_templates/windows/admx/en-US/brave.adml` | Windows | ADML language resources (`en-US`) for the ADMX template. |
-| `policy_templates/windows/examples/brave.reg` | Windows | Upstream-generated example registry policy file. |
+| `windows/policy_templates/VERSION` | Windows | Version metadata for the included policy templates. |
+| `windows/policy_templates/windows/adm/en-US/brave.adm` | Windows | Legacy ADM Group Policy template (`en-US`). |
+| `windows/policy_templates/windows/admx/brave.admx` | Windows | ADMX Group Policy template. |
+| `windows/policy_templates/windows/admx/en-US/brave.adml` | Windows | ADML language resources (`en-US`) for the ADMX template. |
+| `windows/policy_templates/windows/examples/brave.reg` | Windows | Upstream-generated example registry policy file. |
 | `windows/brave-debloat.reg` | Windows | Applies the debloat policies machine-wide (`HKLM`). |
 | `windows/brave-debloat-remove.reg` | Windows | Removes only the registry values set by `windows/brave-debloat.reg`. |
 
@@ -63,16 +63,20 @@ All three platform configurations enforce the same 17 boolean policies:
 | [`TorDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/TorDisabled.yaml) | `true` | Disables Private Windows with Tor. Remove or set to `false` if you use Tor windows. |
 | [`UrlKeyedAnonymizedDataCollectionEnabled`](https://chromeenterprise.google/policies/#UrlKeyedAnonymizedDataCollectionEnabled) | `false` | Disables Chromium's URL-keyed anonymized data collection. Distinct from Brave P3A, Stats Usage Ping, and the Web Discovery Project. |
 
-### Notes on omitted policies
+### Notes
 
-- `SafeBrowsingExtendedReportingEnabled` is intentionally omitted because [Chromium's policy definition](https://github.com/chromium/chromium/blob/main/components/policy/resources/templates/policy_definitions/SafeBrowsing/SafeBrowsingExtendedReportingEnabled.yaml) marks it deprecated and ineffective starting with M145. Safe Browsing itself remains enabled.
-- Do not import Brave's official `windows/examples/brave.reg` template as a privacy preset—it is auto-generated to demonstrate syntax and explicitly enables reporting and features such as `MetricsReportingEnabled`, `UrlKeyedAnonymizedDataCollectionEnabled`, `BraveP3AEnabled`, and `BraveStatsPingEnabled`.
+> [!NOTE]
+> `SafeBrowsingExtendedReportingEnabled` is intentionally omitted because [Chromium's policy definition](https://github.com/chromium/chromium/blob/main/components/policy/resources/templates/policy_definitions/SafeBrowsing/SafeBrowsingExtendedReportingEnabled.yaml) marks it deprecated and ineffective starting with M145. Safe Browsing itself remains enabled.
+
+> [!CAUTION]
+> Brave's official `windows/policy_templates/windows/examples/brave.reg` file is generated to demonstrate syntax and available policies, not as a privacy preset.
+> Importing that example can enable reporting and features such as `MetricsReportingEnabled`, `UrlKeyedAnonymizedDataCollectionEnabled`, `BraveP3AEnabled`, and `BraveStatsPingEnabled`.
 
 ## Installation
 
 ### Windows
 
-You can apply policies on Windows either by importing the `.reg` file directly or by using Brave's official Group Policy templates (`policy_templates/`) in Local Group Policy Editor (`gpedit.msc`).
+You can apply policies on Windows either by importing the `.reg` file directly or by using Brave's official Group Policy templates (`windows/policy_templates/`) in Local Group Policy Editor (`gpedit.msc`).
 
 #### Option 1: Registry (`.reg`)
 
@@ -92,16 +96,16 @@ Policies are written to `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brav
 
 #### Option 2: Group Policy templates (`ADMX` / `ADM`)
 
-`policy_templates/` contains Brave's official Windows policy templates from [policy_templates.zip](https://brave-browser-downloads.s3.brave.com/latest/policy_templates.zip) (as documented in the [Brave Group Policy guide](https://support.brave.app/hc/en-us/articles/360039248271-Group-Policy)) for users who prefer configuring policies through Local Group Policy Editor (`gpedit.msc`) instead of editing the registry directly.
+`windows/policy_templates/` contains Brave's official Windows policy templates from [policy_templates.zip](https://brave-browser-downloads.s3.brave.com/latest/policy_templates.zip) (as documented in the [Brave Group Policy guide](https://support.brave.app/hc/en-us/articles/360039248271-Group-Policy)) for users who prefer configuring policies through Local Group Policy Editor (`gpedit.msc`) instead of editing the registry directly.
 
-> **Locale note:** Only the **`en-US`** locale is included in `policy_templates/`—all other language folders from the upstream `policy_templates.zip` were removed to keep the repository minimal. If you need another language or a newer template version, download the full [policy_templates.zip](https://brave-browser-downloads.s3.brave.com/latest/policy_templates.zip) directly from Brave.
+> **Locale note:** Only the **`en-US`** locale is included in `windows/policy_templates/`—all other language folders from the upstream `policy_templates.zip` were removed to keep the repository minimal. If you need another language or a newer template version, download the full [policy_templates.zip](https://brave-browser-downloads.s3.brave.com/latest/policy_templates.zip) directly from Brave.
 
 ##### ADMX (recommended)
 
 Requires Windows Pro, Enterprise, or Education (with `gpedit.msc`).
 
-1. Copy `policy_templates/windows/admx/brave.admx` to `C:\Windows\PolicyDefinitions\` (administrator privileges required).
-2. Copy `policy_templates/windows/admx/en-US/brave.adml` to `C:\Windows\PolicyDefinitions\en-US\`.
+1. Copy `windows/policy_templates/windows/admx/brave.admx` to `C:\Windows\PolicyDefinitions\` (administrator privileges required).
+2. Copy `windows/policy_templates/windows/admx/en-US/brave.adml` to `C:\Windows\PolicyDefinitions\en-US\`.
 3. Open `gpedit.msc`, navigate to **Computer Configuration > Administrative Templates > Brave** (or **User Configuration > Administrative Templates > Brave**), and enable/disable the policies listed in [Included policies](#included-policies).
 4. Reopen Brave, go to `brave://policy`, and click **Reload policies** to verify.
 
@@ -115,7 +119,7 @@ Requires Windows Pro, Enterprise, or Education (with `gpedit.msc`).
 
 1. Open `gpedit.msc`.
 2. Right-click **Computer Configuration > Administrative Templates** (or **User Configuration > Administrative Templates**) and choose **Add/Remove Templates...**.
-3. Click **Add...**, select `policy_templates/windows/adm/en-US/brave.adm`, then close the dialog.
+3. Click **Add...**, select `windows/policy_templates/windows/adm/en-US/brave.adm`, then close the dialog.
 4. Navigate to **Administrative Templates > Classic Administrative Templates (ADM) > Brave** and configure the policies listed in [Included policies](#included-policies).
 5. Reopen Brave, go to `brave://policy`, and click **Reload policies** to verify.
 
