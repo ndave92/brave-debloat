@@ -19,7 +19,7 @@ As of **December 12, 2026**, the code **`BRAVE301`** provides **30% off** the li
 > [!IMPORTANT]
 > **`BRAVE30` is expired.** Use `BRAVE301` instead if it is still accepted at checkout.
 
-## How to get it free?
+## How to get it for free?
 
 > [!IMPORTANT]
 > Before you decide to use this method, please consider supporting Brave by purchasing a license. This method is provided for trial purposes only.
