@@ -43,7 +43,7 @@ Open Finder and press Cmd + Shift + G *(or click Go > Go to Folder... in the top
   ~/Library/Application Support/BraveSoftware/Brave-Origin/
   ```
 
-5. Find the file named `Local State` (without an extension).
+5. Find the file named `Local State` *(without an extension)*.
 6. Make a backup, then open the file with VS Code or Notepad++ *(or any other text editor)*.
 7. Add or update the following properties within the file's existing root JSON object:
 
