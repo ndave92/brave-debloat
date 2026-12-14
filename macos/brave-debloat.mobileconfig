@@ -31,6 +31,25 @@
                 				<key>MetricsReportingEnabled</key><false/>
                 				<key>TorDisabled</key><true/>
                 				<key>UrlKeyedAnonymizedDataCollectionEnabled</key><false/>
+                                <key>BrowsingDataLifetime</key>
+                                <array>
+                                    <dict>
+                                        <key>data_types</key>
+                                        <array>
+                                            <string>cookies_and_other_site_data</string>
+                                        </array>
+                                        <key>time_to_live_in_hours</key>
+                                        <integer>720</integer>
+                                    </dict>
+                                    <dict>
+                                        <key>data_types</key>
+                                        <array>
+                                            <string>cached_images_and_files</string>
+                                        </array>
+                                        <key>time_to_live_in_hours</key>
+                                        <integer>168</integer>
+                                    </dict>
+                                </array>
 							</dict>
 						</dict>
 					</array>

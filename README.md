@@ -16,7 +16,7 @@ These files apply enforced browser policies to disable unwanted Brave features a
 
 ### Verify
 
-Open `brave://policy` in Brave and click **Reload policies** (or restart Brave). In the policy table, find each policy from [Included policies](#included-policies) by its **Policy name**. Check that its **Policy value** matches the **Value** listed there (unless you intentionally changed it) and its **Status** is **OK**. A missing policy, unexpected value, or other status means it has not applied as expected.
+Open `brave://policy` in Brave and click **Reload policies** (or restart Brave). In the policy table, find each policy from [Included policies](#included-policies) and [Automatic browsing-data retention](#automatic-browsing-data-retention) by its **Policy name**. Check that its **Policy value** matches the configured value and its **Status** is **OK**. A missing policy, unexpected value, or other status means it has not applied as expected.
 
 ### Uninstall
 
@@ -63,6 +63,59 @@ All three platform configurations enforce the same 17 boolean policies:
 | [`TorDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/TorDisabled.yaml) | `true` | Disables Private Windows with Tor. Remove or set to `false` if you use Tor windows. |
 | [`UrlKeyedAnonymizedDataCollectionEnabled`](https://chromeenterprise.google/policies/#UrlKeyedAnonymizedDataCollectionEnabled) | `false` | Disables Chromium's URL-keyed anonymized data collection. Distinct from Brave P3A, Stats Usage Ping, and the Web Discovery Project. |
 
+### Automatic browsing-data retention
+
+In addition to the 17 shared boolean policies above, all three platform configurations set the structured Chromium policy [`BrowsingDataLifetime`](https://chromium.googlesource.com/chromium/src/+/main/components/policy/resources/templates/policy_definitions/Miscellaneous/BrowsingDataLifetime.yaml). Brave documents support for all Chromium policies ([Group Policy](https://support.brave.app/hc/en-us/articles/360039248271-Group-Policy)), and the bundled Brave ADMX/ADM templates include this policy. The upstream definition lists Chrome 89 and later as supported. It deletes only selected browsing data older than its configured `time_to_live_in_hours`; it is age-based cleanup, not deletion on browser exit and not a hard maximum cache-size limit. The defaults are:
+
+| Data type | Retention | Policy value |
+| --- | ---: | ---: |
+| `cookies_and_other_site_data` | 30 days | `720` hours |
+| `cached_images_and_files` | 7 days | `168` hours |
+
+`cookies_and_other_site_data` includes website data beyond cookies alone and can include site storage. Expiring it may sign you out of websites or remove locally stored website data. The policy does not select browsing history, saved passwords, autofill data, or other data types. Test the chosen values before use and make sure any local website data you need is backed up.
+
+Chromium requires a minimum TTL of 1 hour. It checks for expired data 15 seconds after browser startup and then every 30 minutes while the browser is running. The cleanup schedule does not guarantee a cache size: a cache can grow between cleanup runs, and its size depends on browsing activity.
+
+#### Customize retention
+
+Edit the `time_to_live_in_hours` integer for the desired rule in the platform file. For example, to retain cookies and website data for 14 days instead of 30, change `720` to `336`:
+
+- **Windows:** `windows/brave-debloat.reg` stores the policy as a quoted `REG_SZ` containing escaped JSON. Change the number in the `cookies_and_other_site_data` object. For example, the full `.reg` value would be:
+
+  ```reg
+  "BrowsingDataLifetime"="[{\"data_types\":[\"cookies_and_other_site_data\"],\"time_to_live_in_hours\":336},{\"data_types\":[\"cached_images_and_files\"],\"time_to_live_in_hours\":168}]"
+  ```
+
+- **Linux:** Change the integer in the `cookies_and_other_site_data` object in `linux/brave-debloat.json`.
+- **macOS:** Change the `<integer>720</integer>` under the `cookies_and_other_site_data` entry in `macos/brave-debloat.mobileconfig`.
+
+The cache rule is independent; change its `168` hours separately if desired. One day is 24 hours. Reapply the edited file/profile and reload policies or restart Brave.
+
+On Windows, the bundled Brave ADMX/ADM templates already expose this policy as a JSON text field. If configuring it through Group Policy instead of the supplied `.reg` file, enter the JSON array value for the policy; template availability does not change the default `.reg` configuration.
+
+Enter raw JSON in the Group Policy text field (unlike the `.reg` file, do not escape the quotes):
+
+```json
+[
+  {
+    "data_types": ["cookies_and_other_site_data"],
+    "time_to_live_in_hours": 720
+  },
+  {
+    "data_types": ["cached_images_and_files"],
+    "time_to_live_in_hours": 168
+  }
+]
+```
+
+#### Sync behavior
+
+Chromium's policy documentation says that, starting with Chromium 115, this policy also disables Sync for the respective selected data types when neither `SyncDisabled` nor `BrowserSignin` disables the relevant functionality. This configuration does not set `SyncDisabled`, so it does not request a global Sync disable. Brave supports Chromium policies, but the upstream Sync wording describes Chrome Sync; do not assume Brave Sync for these data types is unaffected. Verify the behavior on the Brave version you deploy if you rely on Brave Sync.
+
+#### Verify the policy
+
+Open `brave://policy`, click **Reload policies**, and find `BrowsingDataLifetime`. Confirm that **Status** is **OK** and that **Policy value** contains both entries and the intended TTL values. The policy also appears in the bundled Windows Group Policy templates.
+
 ### Notes
 
 > [!NOTE]
@@ -106,7 +159,7 @@ Requires Windows Pro, Enterprise, or Education (with `gpedit.msc`).
 
 1. Copy `windows/policy_templates/windows/admx/brave.admx` to `C:\Windows\PolicyDefinitions\` (administrator privileges required).
 2. Copy `windows/policy_templates/windows/admx/en-US/brave.adml` to `C:\Windows\PolicyDefinitions\en-US\`.
-3. Open `gpedit.msc`, navigate to **Computer Configuration > Administrative Templates > Brave** (or **User Configuration > Administrative Templates > Brave**), and enable/disable the policies listed in [Included policies](#included-policies).
+3. Open `gpedit.msc`, navigate to **Computer Configuration > Administrative Templates > Brave** (or **User Configuration > Administrative Templates > Brave**), and configure the boolean policies listed in [Included policies](#included-policies). `Browsing Data Lifetime Settings` is a JSON text field; use the structured value described in [Automatic browsing-data retention](#automatic-browsing-data-retention).
 4. Reopen Brave, go to `brave://policy`, and click **Reload policies** to verify.
 
 **Uninstall (ADMX):**
@@ -120,7 +173,7 @@ Requires Windows Pro, Enterprise, or Education (with `gpedit.msc`).
 1. Open `gpedit.msc`.
 2. Right-click **Computer Configuration > Administrative Templates** (or **User Configuration > Administrative Templates**) and choose **Add/Remove Templates...**.
 3. Click **Add...**, select `windows/policy_templates/windows/adm/en-US/brave.adm`, then close the dialog.
-4. Navigate to **Administrative Templates > Classic Administrative Templates (ADM) > Brave** and configure the policies listed in [Included policies](#included-policies).
+4. Navigate to **Administrative Templates > Classic Administrative Templates (ADM) > Brave** and configure the boolean policies listed in [Included policies](#included-policies). `Browsing Data Lifetime Settings` is a text field; enter the structured value described in [Automatic browsing-data retention](#automatic-browsing-data-retention).
 5. Reopen Brave, go to `brave://policy`, and click **Reload policies** to verify.
 
 **Uninstall (ADM):**
@@ -188,7 +241,7 @@ Uninstalling removes only `/etc/brave/policies/managed/brave-debloat.json` and l
 
 ## Verifying policies
 
-- At `brave://policy`, find each policy from [Included policies](#included-policies) by its **Policy name**, compare **Policy value** with the listed **Value** (or your intentional custom value), and confirm **Status** is **OK**.
+- At `brave://policy`, find each policy from [Included policies](#included-policies) and [Automatic browsing-data retention](#automatic-browsing-data-retention) by its **Policy name**, compare **Policy value** with the configured value, and confirm **Status** is **OK**.
 - An unknown policy or warning usually means your Brave version is older than the policy's `supported_on` version floor (check your version at `brave://version` and consult the linked policy YAML).
 - Because these are mandatory policies, Brave will display a **"Managed by your organization"** notice in settings even on a personal computer.
 

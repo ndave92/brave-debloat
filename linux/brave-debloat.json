@@ -15,5 +15,19 @@
   "EmailAliasesEnabled": true,
   "MetricsReportingEnabled": false,
   "TorDisabled": true,
-  "UrlKeyedAnonymizedDataCollectionEnabled": false
+  "UrlKeyedAnonymizedDataCollectionEnabled": false,
+  "BrowsingDataLifetime": [
+    {
+      "data_types": [
+        "cookies_and_other_site_data"
+      ],
+      "time_to_live_in_hours": 720
+    },
+    {
+      "data_types": [
+        "cached_images_and_files"
+      ],
+      "time_to_live_in_hours": 168
+    }
+  ]
 }
