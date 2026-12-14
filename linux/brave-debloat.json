@@ -12,10 +12,6 @@
   "BraveWalletDisabled": true,
   "BraveWaybackMachineEnabled": true,
   "BraveWebDiscoveryEnabled": false,
-  "EmailAliasesEnabled": true,
-  "MetricsReportingEnabled": false,
-  "TorDisabled": true,
-  "UrlKeyedAnonymizedDataCollectionEnabled": false,
   "BrowsingDataLifetime": [
     {
       "data_types": [
@@ -29,5 +25,9 @@
       ],
       "time_to_live_in_hours": 168
     }
-  ]
+  ],
+  "EmailAliasesEnabled": true,
+  "MetricsReportingEnabled": false,
+  "TorDisabled": true,
+  "UrlKeyedAnonymizedDataCollectionEnabled": false
 }

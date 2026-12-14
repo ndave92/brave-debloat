@@ -27,10 +27,6 @@
                 				<key>BraveWalletDisabled</key><true/>
 								<key>BraveWaybackMachineEnabled</key><true/>
                 				<key>BraveWebDiscoveryEnabled</key><false/>
-								<key>EmailAliasesEnabled</key><true/>
-                				<key>MetricsReportingEnabled</key><false/>
-                				<key>TorDisabled</key><true/>
-                				<key>UrlKeyedAnonymizedDataCollectionEnabled</key><false/>
                                 <key>BrowsingDataLifetime</key>
                                 <array>
                                     <dict>
@@ -50,6 +46,10 @@
                                         <integer>168</integer>
                                     </dict>
                                 </array>
+								<key>EmailAliasesEnabled</key><true/>
+                				<key>MetricsReportingEnabled</key><false/>
+                				<key>TorDisabled</key><true/>
+                				<key>UrlKeyedAnonymizedDataCollectionEnabled</key><false/>
 							</dict>
 						</dict>
 					</array>
