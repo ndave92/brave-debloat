@@ -35,7 +35,7 @@
                                             <string>cookies_and_other_site_data</string>
                                         </array>
                                         <key>time_to_live_in_hours</key>
-                                        <integer>720</integer>
+                                        <integer>2160</integer>
                                     </dict>
                                     <dict>
                                         <key>data_types</key>

@@ -69,7 +69,7 @@ In addition to the 17 shared boolean policies above, all three platform configur
 
 | Data type | Retention | Policy value |
 | --- | ---: | ---: |
-| `cookies_and_other_site_data` | 30 days | `720` hours |
+| `cookies_and_other_site_data` | 90 days | `2160` hours |
 | `cached_images_and_files` | 7 days | `168` hours |
 
 `cookies_and_other_site_data` includes website data beyond cookies alone and can include site storage. Expiring it may sign you out of websites or remove locally stored website data. The policy does not select browsing history, saved passwords, autofill data, or other data types. Test the chosen values before use and make sure any local website data you need is backed up.
@@ -78,7 +78,7 @@ Chromium requires a minimum TTL of 1 hour. It checks for expired data 15 seconds
 
 #### Customize retention
 
-Edit the `time_to_live_in_hours` integer for the desired rule in the platform file. For example, to retain cookies and website data for 14 days instead of 30, change `720` to `336`:
+Edit the `time_to_live_in_hours` integer for the desired rule in the platform file. For example, to retain cookies and website data for 14 days instead of 90, change `2160` to `336`:
 
 - **Windows:** `windows/brave-debloat.reg` stores the policy as a quoted `REG_SZ` containing escaped JSON. Change the number in the `cookies_and_other_site_data` object. For example, the full `.reg` value would be:
 
@@ -87,7 +87,7 @@ Edit the `time_to_live_in_hours` integer for the desired rule in the platform fi
   ```
 
 - **Linux:** Change the integer in the `cookies_and_other_site_data` object in `linux/brave-debloat.json`.
-- **macOS:** Change the `<integer>720</integer>` under the `cookies_and_other_site_data` entry in `macos/brave-debloat.mobileconfig`.
+- **macOS:** Change the `<integer>2160</integer>` under the `cookies_and_other_site_data` entry in `macos/brave-debloat.mobileconfig`.
 
 The cache rule is independent; change its `168` hours separately if desired. One day is 24 hours. Reapply the edited file/profile and reload policies or restart Brave.
 
@@ -99,7 +99,7 @@ Enter raw JSON in the Group Policy text field (unlike the `.reg` file, do not es
 [
   {
     "data_types": ["cookies_and_other_site_data"],
-    "time_to_live_in_hours": 720
+    "time_to_live_in_hours": 2160
   },
   {
     "data_types": ["cached_images_and_files"],
