@@ -14,7 +14,6 @@ Windows Registry Editor Version 5.00
 "BraveWalletDisabled"=dword:00000001
 "BraveWaybackMachineEnabled"=dword:00000001
 "BraveWebDiscoveryEnabled"=dword:00000000
-"BrowsingDataLifetime"="[{\"data_types\":[\"cookies_and_other_site_data\"],\"time_to_live_in_hours\":720},{\"data_types\":[\"cached_images_and_files\"],\"time_to_live_in_hours\":168}]"
 "EmailAliasesEnabled"=dword:00000001
 "MetricsReportingEnabled"=dword:00000000
 "TorDisabled"=dword:00000001

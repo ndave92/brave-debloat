@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>com.brave.Browser</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>BrowsingDataLifetime</key>
+								<array>
+									<dict>
+										<key>data_types</key>
+										<array>
+											<string>cookies_and_other_site_data</string>
+										</array>
+										<key>time_to_live_in_hours</key>
+										<integer>2160</integer>
+									</dict>
+									<dict>
+										<key>data_types</key>
+										<array>
+											<string>cached_images_and_files</string>
+										</array>
+										<key>time_to_live_in_hours</key>
+										<integer>168</integer>
+									</dict>
+								</array>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>Brave Browsing Data Lifetime</string>
+			<key>PayloadIdentifier</key>
+			<string>local.brave.debloat.browsing-data-lifetime.preferences</string>
+			<key>PayloadType</key>
+			<string>com.apple.ManagedClient.preferences</string>
+			<key>PayloadUUID</key>
+			<string>04D229DB-328F-4C7A-B0E3-BA61E1EF392F</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDisplayName</key>
+	<string>Brave Browsing Data Lifetime</string>
+	<key>PayloadIdentifier</key>
+	<string>local.brave.debloat.browsing-data-lifetime</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>9AD5CFE6-54C6-41E1-B6A5-3A44F5B8DD08</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
