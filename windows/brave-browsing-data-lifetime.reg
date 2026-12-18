@@ -1,4 +1,0 @@
-Windows Registry Editor Version 5.00
-
-[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave]
-"BrowsingDataLifetime"="[{\"data_types\":[\"cookies_and_other_site_data\"],\"time_to_live_in_hours\":2160},{\"data_types\":[\"cached_images_and_files\"],\"time_to_live_in_hours\":168}]"
