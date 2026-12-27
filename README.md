@@ -41,6 +41,7 @@ Open `brave://policy` in Brave and click **Reload policies** (or restart Brave).
 | `windows/policy_templates/windows/examples/brave.reg` | Windows | Upstream-generated example registry policy file. |
 | `windows/brave-debloat.reg` | Windows | Applies the debloat policies machine-wide (`HKLM`). |
 | `windows/brave-debloat-remove.reg` | Windows | Removes only the registry values set by `windows/brave-debloat.reg`. |
+| `scripts/check-policies.ps1` | Any (PowerShell 7+) | Checks that the platform files and this README agree. |
 
 ## Included policies
 
@@ -250,6 +251,14 @@ Uninstalling removes only `/etc/brave/policies/managed/brave-debloat.json` and l
 - At `brave://policy`, find each policy from [Included policies](#included-policies) and [Automatic browsing-data retention](#automatic-browsing-data-retention) by its **Policy name**, compare **Policy value** with the configured value, and confirm **Status** is **OK**.
 - An unknown policy or warning usually means your Brave version is older than the policy's `supported_on` version floor (check your version at `brave://version` and consult the linked policy YAML).
 - Because these are mandatory policies, Brave will display a **"Managed by your organization"** notice in settings even on a personal computer.
+
+## Checking changes
+
+After editing a policy, run this from the repository root to check that the Linux, macOS, and Windows files, the Windows removal file, the ADMX template, and the policy table above agree:
+
+```powershell
+pwsh -NoProfile -File scripts/check-policies.ps1
+```
 
 ## Official references
 
