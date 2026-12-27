@@ -267,3 +267,7 @@ pwsh -NoProfile -File scripts/check-policies.ps1
 - [Latest Brave Windows policy templates](https://brave-browser-downloads.s3.brave.com/latest/policy_templates.zip) — official ADMX/ADM templates and the generated `windows/examples/brave.reg` example.
 - [Chrome Enterprise policy list](https://chromeenterprise.google/policies/) — upstream Chromium policy reference.
 - [Apple ManagedPreferences reference](https://developer.apple.com/documentation/devicemanagement/managedpreferences) and [Install or remove configuration profiles on Mac](https://support.apple.com/en-us/guide/mac-help/mh35561/mac).
+
+## License
+
+[MIT](LICENSE). The Brave policy templates in `windows/policy_templates/` come from Brave Software and are not covered by this license.
