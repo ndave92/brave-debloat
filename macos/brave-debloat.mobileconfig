@@ -20,12 +20,12 @@
                 <key>BraveP3AEnabled</key><false/>
                 <key>BravePlaylistEnabled</key><false/>
                 <key>BraveRewardsDisabled</key><true/>
-                <key>BraveSpeedreaderEnabled</key><true/>
+                <key>BraveSpeedreaderEnabled</key><false/>
                 <key>BraveStatsPingEnabled</key><false/>
                 <key>BraveTalkDisabled</key><true/>
                 <key>BraveVPNDisabled</key><true/>
                 <key>BraveWalletDisabled</key><true/>
-                <key>BraveWaybackMachineEnabled</key><true/>
+                <key>BraveWaybackMachineEnabled</key><false/>
                 <key>BraveWebDiscoveryEnabled</key><false/>
                 <key>BrowsingDataLifetime</key>
                 <array>
@@ -46,7 +46,7 @@
                     <integer>168</integer>
                   </dict>
                 </array>
-                <key>EmailAliasesEnabled</key><true/>
+                <key>EmailAliasesEnabled</key><false/>
                 <key>MetricsReportingEnabled</key><false/>
                 <key>TorDisabled</key><true/>
                 <key>UrlKeyedAnonymizedDataCollectionEnabled</key><false/>

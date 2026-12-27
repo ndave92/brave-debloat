@@ -10,6 +10,9 @@ These files apply enforced browser policies to disable unwanted Brave features a
 
 ### Install
 
+> [!WARNING]
+> Installing also turns on automatic data cleanup: cookies and other site data older than 90 days and cached files older than 7 days are deleted, which can sign you out of websites. It may also stop Sync for those data types. To keep your data, remove `BrowsingDataLifetime` from the file before installing, or [change the retention](#customize-retention).
+
 - **Linux**: Run `sudo ./linux/brave-debloat.sh install` from the repository root. Brave Origin is free on Linux; if you don't miss the features removed from the standalone Origin app, use Brave Origin instead of this method.
 - **macOS**: Open `macos/brave-debloat.mobileconfig` and install it in **System Settings > General > Device Management**.
 - **Windows**: Double-click `windows/brave-debloat.reg` and approve the prompts, or import it through **Registry Editor > File > Import**.
@@ -51,17 +54,20 @@ All three platform configurations enforce the same 17 boolean policies:
 | [`BraveP3AEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveP3AEnabled.yaml) | `false` | Disables Brave P3A (Privacy-Preserving Product Analytics). Separate from Chromium metrics reporting and Stats Usage Ping. |
 | [`BravePlaylistEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BravePlaylistEnabled.yaml) | `false` | Disables Brave Playlist and its controls for saving media for offline/background playback. |
 | [`BraveRewardsDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveRewardsDisabled.yaml) | `true` | Disables Brave Rewards and its contribution controls. |
-| [`BraveSpeedreaderEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveSpeedreaderEnabled.yaml) | `true` | Keeps Speedreader (reader view) enabled. Change to `false` (or `0` on Windows) if you want to disable it. |
+| [`BraveSpeedreaderEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveSpeedreaderEnabled.yaml) | `false` | **Optional.** Disables Speedreader (reader view) and hides its controls. Remove or set to `true` (or `1` on Windows) if you use it. |
 | [`BraveStatsPingEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveStatsPingEnabled.yaml) | `false` | Disables Stats Usage Ping, an anonymous usage ping used to estimate active users. |
 | [`BraveTalkDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveTalkDisabled.yaml) | `true` | Disables Brave Talk and hides its built-in calling interface. |
 | [`BraveVPNDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveVPNDisabled.yaml) | `true` | Disables Brave VPN. Does not affect third-party VPN apps or system VPN connections. |
 | [`BraveWalletDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWalletDisabled.yaml) | `true` | Disables Brave Wallet and its interface. Remove or set to `false` if you use the built-in wallet. |
-| [`BraveWaybackMachineEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWaybackMachineEnabled.yaml) | `true` | Keeps Wayback Machine integration enabled. Change to `false` (or `0` on Windows) if you want to disable it. |
+| [`BraveWaybackMachineEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWaybackMachineEnabled.yaml) | `false` | **Optional.** Disables Wayback Machine integration and hides its controls. Remove or set to `true` (or `1` on Windows) if you use it. |
 | [`BraveWebDiscoveryEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWebDiscoveryEnabled.yaml) | `false` | Keeps the Web Discovery Project disabled. |
-| [`EmailAliasesEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/EmailAliasesEnabled.yaml) | `true` | Keeps Brave Email Aliases enabled. Change to `false` (or `0` on Windows) if you want to disable it. |
+| [`EmailAliasesEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/EmailAliasesEnabled.yaml) | `false` | **Optional.** Disables Brave Email Aliases, which hide your real email address when you sign up for services, and hides its controls. Remove or set to `true` (or `1` on Windows) if you use it. |
 | [`MetricsReportingEnabled`](https://chromeenterprise.google/policies/#MetricsReportingEnabled) | `false` | Disables Chromium's usage and crash-related metrics reporting. Distinct from Brave P3A and Stats Usage Ping. |
 | [`TorDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/TorDisabled.yaml) | `true` | Disables Private Windows with Tor. Remove or set to `false` if you use Tor windows. |
 | [`UrlKeyedAnonymizedDataCollectionEnabled`](https://chromeenterprise.google/policies/#UrlKeyedAnonymizedDataCollectionEnabled) | `false` | Disables Chromium's URL-keyed anonymized data collection. Distinct from Brave P3A, Stats Usage Ping, and the Web Discovery Project. |
+
+> [!TIP]
+> **Optional policies:** Speedreader, Wayback Machine integration, and Email Aliases are not bloatware, and Email Aliases can even improve your privacy. They are disabled here only to keep the browser minimal. If you use one, remove its policy from the file before installing to control it in Brave's settings, or set it to `true` (`1` on Windows) to force it on.
 
 ### Automatic browsing-data retention
 

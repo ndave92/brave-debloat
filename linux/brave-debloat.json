@@ -5,12 +5,12 @@
   "BraveP3AEnabled": false,
   "BravePlaylistEnabled": false,
   "BraveRewardsDisabled": true,
-  "BraveSpeedreaderEnabled": true,
+  "BraveSpeedreaderEnabled": false,
   "BraveStatsPingEnabled": false,
   "BraveTalkDisabled": true,
   "BraveVPNDisabled": true,
   "BraveWalletDisabled": true,
-  "BraveWaybackMachineEnabled": true,
+  "BraveWaybackMachineEnabled": false,
   "BraveWebDiscoveryEnabled": false,
   "BrowsingDataLifetime": [
     {
@@ -26,7 +26,7 @@
       "time_to_live_in_hours": 168
     }
   ],
-  "EmailAliasesEnabled": true,
+  "EmailAliasesEnabled": false,
   "MetricsReportingEnabled": false,
   "TorDisabled": true,
   "UrlKeyedAnonymizedDataCollectionEnabled": false
