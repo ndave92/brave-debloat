@@ -42,6 +42,7 @@ Open `brave://policy` in Brave and click **Reload policies** (or restart Brave).
 | `windows/brave-debloat.reg` | Windows | Applies the debloat policies machine-wide (`HKLM`). |
 | `windows/brave-debloat-remove.reg` | Windows | Removes only the registry values set by `windows/brave-debloat.reg`. |
 | `scripts/check-policies.ps1` | Any (PowerShell 7+) | Checks that the platform files and this README agree. |
+| `.github/workflows/check-policies.yml` | GitHub Actions | Runs the check on every push and pull request. |
 
 ## Included policies
 
@@ -251,7 +252,7 @@ Uninstalling removes only `/etc/brave/policies/managed/brave-debloat.json` and l
 
 ## Checking changes
 
-After editing a policy, run this from the repository root to check that the Linux, macOS, and Windows files, the Windows removal file, the ADMX template, and the policy table above agree:
+After editing a policy, run this from the repository root to check that the Linux, macOS, and Windows files, the Windows removal file, the ADMX template, and the policy tables and counts above agree. GitHub Actions runs the same check on every push and pull request.
 
 ```powershell
 pwsh -NoProfile -File scripts/check-policies.ps1

@@ -3,6 +3,8 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $problems = [System.Collections.Generic.List[string]]::new()
+$registryKey = 'HKEY_LOCAL_MACHINE\SOFTWARE\Policies\BraveSoftware\Brave'
+$macosDomain = 'com.brave.Browser'
 
 function ConvertTo-CanonicalText($value) {
   if ($value -is [bool]) { return "$value".ToLowerInvariant() }
@@ -43,9 +45,12 @@ function ConvertFrom-PlistNode($node) {
 
 function Read-RegValue($path) {
   $result = @{}
+  $key = $null
   foreach ($line in Get-Content $path) {
+    if ($line -match '^\[(.+)\]$') { $key = $Matches[1]; continue }
     if ($line -notmatch '^"([^"]+)"=(.+)$') { continue }
     $name, $data = $Matches[1], $Matches[2]
+    if ($key -ne $registryKey) { throw "Unexpected registry key for $name in $($path): $key" }
     if ($result.ContainsKey($name)) { throw "Duplicate value in $($path): $name" }
     $result[$name] = switch -Regex ($data) {
       '^-$' { 'delete'; break }
@@ -72,7 +77,8 @@ $windows = Read-RegValue "$root/windows/brave-debloat.reg"
 $removal = Read-RegValue "$root/windows/brave-debloat-remove.reg"
 
 $plist = [xml]((Get-Content "$root/macos/brave-debloat.mobileconfig" -Raw) -replace '<!DOCTYPE[^>]*>', '')
-$settings = $plist.SelectSingleNode("//key[.='mcx_preference_settings']/following-sibling::*[1]")
+$settings = $plist.SelectSingleNode("//key[.='$macosDomain']/following-sibling::*[1]/key[.='Forced']/following-sibling::*[1]//key[.='mcx_preference_settings']/following-sibling::*[1]")
+if (-not $settings) { throw "No forced settings for $macosDomain in the macOS profile" }
 $macos = ConvertFrom-PlistNode $settings
 
 Compare-Policy 'macOS' $linux $macos
@@ -90,12 +96,30 @@ foreach ($name in $linux.Keys) {
 }
 
 $documented = @{}
+$documentedCounts = @()
+$documentedHours = @{}
 foreach ($line in Get-Content "$root/README.md") {
+  if ($line -match '\b(\d+) (?:shared )?boolean policies') { $documentedCounts += [int]$Matches[1] }
+  if ($line -match '^\| `(\w+)` \| (\d+) days \| `(\d+)` hours \|') {
+    $documentedHours[$Matches[1]] = [long]$Matches[3]
+    if ([int]$Matches[2] * 24 -ne [int]$Matches[3]) { $problems.Add("README: $($Matches[1]) retention days and hours differ") }
+  }
   if ($line -match '^\| \[`(\w+)`\]\([^)]+\) \| `(true|false)` \|') { $documented[$Matches[1]] = $Matches[2] -eq 'true' }
 }
 $booleans = @{}
 foreach ($name in $linux.Keys) { if ($linux[$name] -is [bool]) { $booleans[$name] = $linux[$name] } }
 Compare-Policy 'README' $booleans $documented
+
+if (-not $documentedCounts) { $problems.Add('README: boolean policy count not found') }
+foreach ($count in $documentedCounts) {
+  if ($count -ne $booleans.Count) { $problems.Add("README: says $count boolean policies, Linux has $($booleans.Count)") }
+}
+
+$hours = @{}
+foreach ($rule in $linux['BrowsingDataLifetime']) {
+  foreach ($type in $rule['data_types']) { $hours[$type] = $rule['time_to_live_in_hours'] }
+}
+Compare-Policy 'README retention' $hours $documentedHours
 
 if ($problems.Count) {
   $problems | ForEach-Object { Write-Host "FAIL $_" }

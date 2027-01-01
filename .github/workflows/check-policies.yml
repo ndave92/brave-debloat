@@ -1,0 +1,19 @@
+name: Check policies
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check Linux script syntax
+        run: sh -n linux/brave-debloat.sh
+      - name: Check policy files and README
+        shell: pwsh
+        run: ./scripts/check-policies.ps1
