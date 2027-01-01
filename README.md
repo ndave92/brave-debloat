@@ -2,7 +2,7 @@
 
 Policy files and installation helpers for debloating Brave Browser on **Windows**, **macOS**, and **Linux**. This project is independent and is not affiliated with or endorsed by Brave Software.
 
-Last checked against upstream policy definitions: 2026-12-05.
+Last checked against upstream policy definitions: 2027-01-01.
 
 These files apply enforced browser policies to disable unwanted Brave features and optional telemetry. They do not uninstall Brave or change operating-system-wide settings. Review each file before applying it—enforced policies lock the affected settings in Brave until the policy is removed.
 
@@ -11,7 +11,7 @@ These files apply enforced browser policies to disable unwanted Brave features a
 ### Install
 
 > [!WARNING]
-> Installing also turns on automatic data cleanup: cookies and other site data older than 90 days and cached files older than 7 days are deleted, which can sign you out of websites. It may also stop Sync for those data types. To keep your data, remove `BrowsingDataLifetime` from the file before installing, or [change the retention](#customize-retention).
+> Installing also turns on automatic data cleanup: cookies and other site data older than 90 days and cached files older than 7 days are deleted, which can sign you out of websites. To keep your data, remove `BrowsingDataLifetime` from the file before installing, or [change the retention](#customize-retention).
 
 - **Linux**: Run `sudo ./linux/brave-debloat.sh install` from the repository root. Brave Origin is free on Linux; if you don't miss the features removed from the standalone Origin app, use Brave Origin instead of this method.
 - **macOS**: Open `macos/brave-debloat.mobileconfig` and install it in **System Settings > General > Device Management**.
@@ -64,12 +64,12 @@ All three platform configurations enforce the same 18 boolean policies:
 | [`BraveWebDiscoveryEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWebDiscoveryEnabled.yaml) | `false` | Keeps the Web Discovery Project disabled. |
 | [`EmailAliasesEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/EmailAliasesEnabled.yaml) | `false` | **Optional.** Disables Brave Email Aliases, which hide your real email address when you sign up for services, and hides its controls. Remove or set to `true` (or `1` on Windows) if you use it. |
 | [`MetricsReportingEnabled`](https://chromeenterprise.google/policies/#MetricsReportingEnabled) | `false` | Disables Chromium's usage and crash-related metrics reporting. Distinct from Brave P3A and Stats Usage Ping. |
-| [`PsstEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/PsstEnabled.yaml) | `false` | Disables the Privacy Settings Tuning Tool (PSST), which suggests and adjusts site-specific privacy settings. |
+| [`PsstEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/PsstEnabled.yaml) | `false` | **Optional.** Disables the Privacy Settings Tuning Tool (PSST), which suggests and adjusts site-specific privacy settings. Remove or set to `true` (or `1` on Windows) if you use it. |
 | [`TorDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/TorDisabled.yaml) | `true` | Disables Private Windows with Tor. Remove or set to `false` if you use Tor windows. |
 | [`UrlKeyedAnonymizedDataCollectionEnabled`](https://chromeenterprise.google/policies/#UrlKeyedAnonymizedDataCollectionEnabled) | `false` | Disables Chromium's URL-keyed anonymized data collection. Distinct from Brave P3A, Stats Usage Ping, and the Web Discovery Project. |
 
 > [!TIP]
-> **Optional policies:** Speedreader, Wayback Machine integration, and Email Aliases are not bloatware, and Email Aliases can even improve your privacy. They are disabled here only to keep the browser minimal. If you use one, remove its policy from the file before installing to control it in Brave's settings, or set it to `true` (`1` on Windows) to force it on.
+> **Optional policies:** Speedreader, Wayback Machine integration, Email Aliases, and PSST are not bloatware, and Email Aliases and PSST can even improve your privacy. They are disabled here only to keep the browser minimal. If you use one, remove its policy from the file before installing to control it in Brave's settings, or set it to `true` (`1` on Windows) to force it on.
 
 ### Automatic browsing-data retention
 
@@ -118,7 +118,7 @@ Enter raw JSON in the Group Policy text field (unlike the `.reg` file, do not es
 
 #### Sync behavior
 
-Chromium's policy documentation says that, starting with Chromium 115, this policy also disables Sync for the respective selected data types when neither `SyncDisabled` nor `BrowserSignin` disables the relevant functionality. This configuration does not set `SyncDisabled`, so it does not request a global Sync disable. Brave supports Chromium policies, but the upstream Sync wording describes Chrome Sync; do not assume Brave Sync for these data types is unaffected. Verify the behavior on the Brave version you deploy if you rely on Brave Sync.
+This configuration should not affect syncing of bookmarks, passwords, or history. `BrowsingDataLifetime` can turn off Sync for the data types it deletes, but in [Chromium's source](https://github.com/chromium/chromium/blob/main/components/browsing_data/core/browsing_data_policies_utils.cc) `cookies_and_other_site_data` maps only to a separate cookies sync type and `cached_images_and_files` to none. Adding other data types, such as `browsing_history` or `password_signin`, would turn off Sync for them.
 
 #### Verify the policy
 
@@ -167,7 +167,7 @@ Requires Windows Pro, Enterprise, or Education (with `gpedit.msc`).
 
 1. Copy `windows/policy_templates/windows/admx/brave.admx` to `C:\Windows\PolicyDefinitions\` (administrator privileges required).
 2. Copy `windows/policy_templates/windows/admx/en-US/brave.adml` to `C:\Windows\PolicyDefinitions\en-US\`.
-3. Open `gpedit.msc`, navigate to **Computer Configuration > Administrative Templates > Brave** (or **User Configuration > Administrative Templates > Brave**), and configure the boolean policies listed in [Included policies](#included-policies). `Browsing Data Lifetime Settings` is a JSON text field; use the structured value described in [Automatic browsing-data retention](#automatic-browsing-data-retention).
+3. Open `gpedit.msc`, navigate to **Computer Configuration > Administrative Templates > Brave Software > Brave** (or the same path under **User Configuration**), and configure the boolean policies listed in [Included policies](#included-policies). `Browsing Data Lifetime Settings` is a JSON text field; use the structured value described in [Automatic browsing-data retention](#automatic-browsing-data-retention).
 4. Reopen Brave, go to `brave://policy`, and click **Reload policies** to verify.
 
 **Uninstall (ADMX):**
@@ -181,7 +181,7 @@ Requires Windows Pro, Enterprise, or Education (with `gpedit.msc`).
 1. Open `gpedit.msc`.
 2. Right-click **Computer Configuration > Administrative Templates** (or **User Configuration > Administrative Templates**) and choose **Add/Remove Templates...**.
 3. Click **Add...**, select `windows/policy_templates/windows/adm/en-US/brave.adm`, then close the dialog.
-4. Navigate to **Administrative Templates > Classic Administrative Templates (ADM) > Brave** and configure the boolean policies listed in [Included policies](#included-policies). `Browsing Data Lifetime Settings` is a text field; enter the structured value described in [Automatic browsing-data retention](#automatic-browsing-data-retention).
+4. Navigate to **Administrative Templates > Classic Administrative Templates (ADM) > Brave Software > Brave** and configure the boolean policies listed in [Included policies](#included-policies). `Browsing Data Lifetime Settings` is a text field; enter the structured value described in [Automatic browsing-data retention](#automatic-browsing-data-retention).
 5. Reopen Brave, go to `brave://policy`, and click **Reload policies** to verify.
 
 **Uninstall (ADM):**
@@ -239,11 +239,7 @@ sudo ./linux/brave-debloat.sh uninstall
 
 Uninstalling removes only `/etc/brave/policies/managed/brave-debloat.json` and leaves any other policy files in that directory untouched.
 
-> **Flatpak & Snap notes:** Native packages (`.deb` / `.rpm`) read `/etc/brave/policies/managed/` automatically. If you use the Flatpak version (`com.brave.Browser`), grant read-only access to the policy directory:
->
-> ```sh
-> sudo flatpak override com.brave.Browser --filesystem=/etc/brave/policies/managed:ro
-> ```
+> **Flatpak & Snap notes:** Native packages (`.deb` / `.rpm`) read `/etc/brave/policies/managed/` automatically. The Flathub version (`com.brave.Browser`) also reads them without extra permissions, but only links them at launch: fully quit and reopen Brave after installing or uninstalling instead of using **Reload policies**.
 >
 > Snap packages are strictly sandboxed and may not be able to read host policies from `/etc/brave/policies/managed/`.
 

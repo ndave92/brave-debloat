@@ -44,8 +44,7 @@ install_policy() {
   printf 'Open brave://policy in Brave and click "Reload policies" (or restart Brave) to verify.\n'
 
   if command -v flatpak >/dev/null 2>&1 && flatpak info com.brave.Browser >/dev/null 2>&1; then
-    printf '\nNote: Flatpak Brave detected. Grant read-only access to the policy directory with:\n'
-    printf '  sudo flatpak override com.brave.Browser --filesystem=%s:ro\n' "$POLICY_DIR"
+    printf '\nNote: Flatpak Brave detected. Fully quit and reopen it to apply the policy; "Reload policies" is not enough.\n'
   fi
 }
 
