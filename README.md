@@ -45,7 +45,7 @@ Open `brave://policy` in Brave and click **Reload policies** (or restart Brave).
 
 ## Included policies
 
-All three platform configurations enforce the same 17 boolean policies:
+All three platform configurations enforce the same 18 boolean policies:
 
 | Policy | Value | Effect |
 | --- | --- | --- |
@@ -64,6 +64,7 @@ All three platform configurations enforce the same 17 boolean policies:
 | [`BraveWebDiscoveryEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/BraveWebDiscoveryEnabled.yaml) | `false` | Keeps the Web Discovery Project disabled. |
 | [`EmailAliasesEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/EmailAliasesEnabled.yaml) | `false` | **Optional.** Disables Brave Email Aliases, which hide your real email address when you sign up for services, and hides its controls. Remove or set to `true` (or `1` on Windows) if you use it. |
 | [`MetricsReportingEnabled`](https://chromeenterprise.google/policies/#MetricsReportingEnabled) | `false` | Disables Chromium's usage and crash-related metrics reporting. Distinct from Brave P3A and Stats Usage Ping. |
+| [`PsstEnabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/PsstEnabled.yaml) | `false` | Disables the Privacy Settings Tuning Tool (PSST), which suggests and adjusts site-specific privacy settings. |
 | [`TorDisabled`](https://github.com/brave/brave-core/blob/master/components/policy/resources/templates/policy_definitions/BraveSoftware/TorDisabled.yaml) | `true` | Disables Private Windows with Tor. Remove or set to `false` if you use Tor windows. |
 | [`UrlKeyedAnonymizedDataCollectionEnabled`](https://chromeenterprise.google/policies/#UrlKeyedAnonymizedDataCollectionEnabled) | `false` | Disables Chromium's URL-keyed anonymized data collection. Distinct from Brave P3A, Stats Usage Ping, and the Web Discovery Project. |
 
@@ -72,7 +73,7 @@ All three platform configurations enforce the same 17 boolean policies:
 
 ### Automatic browsing-data retention
 
-In addition to the 17 shared boolean policies above, all three platform configurations set the structured Chromium policy [`BrowsingDataLifetime`](https://chromium.googlesource.com/chromium/src/+/main/components/policy/resources/templates/policy_definitions/Miscellaneous/BrowsingDataLifetime.yaml). Brave documents support for all Chromium policies ([Group Policy](https://support.brave.app/hc/en-us/articles/360039248271-Group-Policy)), and the bundled Brave ADMX/ADM templates include this policy. The upstream definition lists Chrome 89 and later as supported. It deletes only selected browsing data older than its configured `time_to_live_in_hours`; it is age-based cleanup, not deletion on browser exit and not a hard maximum cache-size limit. The defaults are:
+In addition to the 18 shared boolean policies above, all three platform configurations set the structured Chromium policy [`BrowsingDataLifetime`](https://chromium.googlesource.com/chromium/src/+/main/components/policy/resources/templates/policy_definitions/Miscellaneous/BrowsingDataLifetime.yaml). Brave documents support for all Chromium policies ([Group Policy](https://support.brave.app/hc/en-us/articles/360039248271-Group-Policy)), and the bundled Brave ADMX/ADM templates include this policy. The upstream definition lists Chrome 89 and later as supported. It deletes only selected browsing data older than its configured `time_to_live_in_hours`; it is age-based cleanup, not deletion on browser exit and not a hard maximum cache-size limit. The defaults are:
 
 | Data type | Retention | Policy value |
 | --- | ---: | ---: |

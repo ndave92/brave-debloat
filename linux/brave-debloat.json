@@ -28,6 +28,7 @@
   ],
   "EmailAliasesEnabled": false,
   "MetricsReportingEnabled": false,
+  "PsstEnabled": false,
   "TorDisabled": true,
   "UrlKeyedAnonymizedDataCollectionEnabled": false
 }

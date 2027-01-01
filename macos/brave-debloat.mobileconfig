@@ -48,6 +48,7 @@
                 </array>
                 <key>EmailAliasesEnabled</key><false/>
                 <key>MetricsReportingEnabled</key><false/>
+                <key>PsstEnabled</key><false/>
                 <key>TorDisabled</key><true/>
                 <key>UrlKeyedAnonymizedDataCollectionEnabled</key><false/>
               </dict>
